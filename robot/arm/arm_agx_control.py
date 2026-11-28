@@ -12,8 +12,8 @@ from robot.arm.ik_solver import SingleArmIK
 # Dynamixel gripper caliberated in dxl.py
 # DXL_ID_RIGHT = 2, DXL_ID_LEFT = 3
 BAUDRATE = 1000000 
-DXL_ID_RIGHT = 2
-DXL_ID_LEFT = 3
+DXL_ID_RIGHT = 1
+DXL_ID_LEFT = 2
 
 class ArmNode:
     def __init__(
@@ -153,7 +153,7 @@ class ArmNode:
             # Auto-disable instead of crashing.
             try:
                 dxl_id = DXL_ID_LEFT if is_left_arm else DXL_ID_RIGHT
-                self.gripper = Gripper(baudrate=57600, dxl_id=1, device_name='/dev/ttyUSB0')
+                self.gripper = Gripper(baudrate=57600, dxl_id=dxl_id, device_name='/dev/ttyUSB0')
 
                 open_gripper_value, close_gripper_value = self.gripper.dxl.calibrate_motor()
                 self.open_gripper_value = open_gripper_value
@@ -397,6 +397,7 @@ class ArmNode:
     def stop(self):
         print("called stop")
         if self.nero:
+             self.home()
              self.nero.disable()
 
     # helper to set limits for pyAgxArm api

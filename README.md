@@ -15,7 +15,7 @@ This repository contains the codebase for the YOR robot, supporting both high-fi
 ### 1.2 Cloning the Repository
 This repository uses submodules. Clone recursively:
 ```bash
-git clone -b nero --recursive https://github.com/YOR-robot/YOR.git
+git clone -b nero --recursive https://github.com/sidesbutgithub/YOR.git
 cd YOR
 ```
 If you already cloned without submodules:
