@@ -12,8 +12,8 @@ from robot.arm.ik_solver import SingleArmIK
 # Dynamixel gripper caliberated in dxl.py
 # DXL_ID_RIGHT = 2, DXL_ID_LEFT = 3
 BAUDRATE = 1000000 
-DXL_ID_RIGHT = 1
-DXL_ID_LEFT = 2
+DXL_ID_RIGHT = 2
+DXL_ID_LEFT = 1
 
 class ArmNode:
     def __init__(
